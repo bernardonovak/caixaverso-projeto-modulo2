@@ -1,5 +1,7 @@
 public enum StatusPedido {
 
-    ABERTO
+    ABERTO,
+    AGUARDANDO_PAGAMENTO,
+    FINALIZADO
 
 }

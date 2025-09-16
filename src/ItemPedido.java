@@ -14,12 +14,26 @@ public class ItemPedido {
         this.quantidade = quantidade;
     }
 
-    public void setValorProduto(double valorProduto) {
-        this.valorProduto = valorProduto;
+    public int getQuantidade() {
+        return quantidade;
+    }
+
+    public double getValorProduto() {
+        return valorProduto;
     }
 
     public Produto getProduto() {
         return produto;
+    }
+
+    public double getTotal() {
+        return valorProduto * quantidade;
+    }
+
+    public void imprimirItem(){
+        System.out.println(produto.getNome() + " - " + valorProduto);
+        System.out.println("   Quantidade: " + getQuantidade());
+        System.out.println("   Valor: " + getTotal());
     }
 
     @Override

@@ -48,21 +48,15 @@ public class Main {
         pedido1.adicionarItem(produto3, 3);
         pedido1.adicionarItem(produto1,5);
 
-        System.out.println("=====Lista de Itens=====");
-        pedido1.listaItens();
-
         //atualizar quantidade de itens
         pedido1.atualizarQuantidadeItem(produto1.getNome(), 2);
 
-        System.out.println("=====Lista de Itens atualizada=====");
-        pedido1.listaItens();
-
         //remover item
         pedido1.removerItem(produto3.getNome());
-        System.out.println("=====Lista de Itens depois de remover 1 item=====");
-        pedido1.listaItens();
 
+        pedido1.adicionarItem(produto2, 3);
+        pedido1.imprimirPedido();
 
-
+        pedido1.finalizarPedido();
     }
 }
