@@ -81,12 +81,24 @@ public class Pedido {
         throw new StatusPedidoException("Permitida entrega somente para pedido com status " + StatusPedido.PAGO);
     }
 
-    public void finalizar(){
+    public boolean validarFinalizacao() throws PedidoException{
         if(listaItem.size() > 0 && getTotal() > 0){
-            status = StatusPedido.AGUARDANDO_PAGAMENTO;
-            imprimirPedido();
+            return true;
         }else{
-            System.out.println("Para finalizar pedido deve ter pelo menos 1 item adicionado.");
+            throw new PedidoException("Para finalizar, pedido deve ter pelo menos 1 item adicionado.");
+        }
+    }
+
+    public void finalizar(){
+        try{
+            if(validarFinalizacao()){
+                status = StatusPedido.AGUARDANDO_PAGAMENTO;
+                imprimirPedido();
+            }else{
+                System.out.println("Para finalizar pedido deve ter pelo menos 1 item adicionado.");
+            }
+        } catch (PedidoException e){
+            System.out.println(e.getMessage());
         }
     }
 
@@ -106,7 +118,7 @@ public class Pedido {
         try {
             if(validarEntrega()){
                 System.out.println("Pedido entregue.");
-                status = StatusPedido.FINALIZADO;
+                status = StatusPedido.CONCLUIDO;
                 imprimirPedido();
             }
         } catch (StatusPedidoException e) {
