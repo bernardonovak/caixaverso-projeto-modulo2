@@ -67,17 +67,57 @@ public class Pedido {
         return true;
     }
 
-    public void finalizarPedido(){
+    public boolean validarPagamento() throws StatusPedidoException{
+        if(status.equals(StatusPedido.AGUARDANDO_PAGAMENTO)){
+            return true;
+        }
+        throw new StatusPedidoException("Pagamento só pode ser realizado para pedidos com status " + StatusPedido.AGUARDANDO_PAGAMENTO);
+    }
+
+    public boolean validarEntrega() throws StatusPedidoException{
+        if(status.equals(StatusPedido.PAGO)){
+            return true;
+        }
+        throw new StatusPedidoException("Permitida entrega somente para pedido com status " + StatusPedido.PAGO);
+    }
+
+    public void finalizar(){
         if(listaItem.size() > 0 && getTotal() > 0){
-            this.status = StatusPedido.AGUARDANDO_PAGAMENTO;
+            status = StatusPedido.AGUARDANDO_PAGAMENTO;
             imprimirPedido();
         }else{
             System.out.println("Para finalizar pedido deve ter pelo menos 1 item adicionado.");
         }
     }
 
+    public void pagar(){
+        try{
+            if(validarPagamento()){
+                status = StatusPedido.PAGO;
+                System.out.println("Obrigado pelo pagamento! Seu pedido foi encaminhado para seu endereço.");
+                entregar();
+            }
+        } catch (StatusPedidoException e){
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public void entregar(){
+        try {
+            if(validarEntrega()){
+                System.out.println("Pedido entregue.");
+                status = StatusPedido.FINALIZADO;
+                imprimirPedido();
+            }
+        } catch (StatusPedidoException e) {
+            System.out.println(e.getMessage());;
+        }
+    }
+
     public void imprimirPedido(){
-        System.out.println("Pedido "+ status + " do clente "+ cliente.getNome() + " com CPF: "+ cliente.getCpf());
+        System.out.println("Pedido criado em " + data);
+        System.out.println("Cliente: " + cliente.getNome() + " - CPF: " + cliente.getCpf());
+        System.out.println("Status: "+ status);
         System.out.println("=========Lista de Itens=========");
         listarItens();
         System.out.println("--------------------------------");

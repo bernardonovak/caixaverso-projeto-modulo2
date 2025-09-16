@@ -57,6 +57,14 @@ public class Main {
         pedido1.adicionarItem(produto2, 3);
         pedido1.imprimirPedido();
 
-        pedido1.finalizarPedido();
+        pedido1.finalizar();
+
+        System.out.println("                ========Cliente tenta adicionar mais 1 item========");
+        pedido1.adicionarItem(produto1,2);
+
+        System.out.println("                ========Cliente realiza pagamento========");
+        pedido1.pagar();
+
+
     }
 }
