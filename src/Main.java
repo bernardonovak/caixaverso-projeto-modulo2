@@ -4,20 +4,20 @@ public class Main {
     public static void main(String[] args) {
 
         //Lista de clientes da base
-        Cliente c1 = new Cliente("Cliente 1","111");
-        Cliente c2 = new Cliente("Cliente 2","222");
-        Cliente c3 = new Cliente("Cliente 3","333");
+        Cliente cliente1 = new Cliente("Cliente 1","111");
+        Cliente cliente2 = new Cliente("Cliente 2","222");
+        Cliente cliente3 = new Cliente("Cliente 3","333");
 
         //Lista de Produtos da base
-        Produto p1 = new Produto("Produto 1",10.00);
-        Produto p2 = new Produto("Produto 2",20.00);
-        Produto p3 = new Produto("Produto 3",30.00);
+        Produto produto1 = new Produto("Produto 1",10.00);
+        Produto produto2 = new Produto("Produto 2",20.00);
+        Produto produto3 = new Produto("Produto 3",30.00);
 
 
         ClienteController clientes = new ClienteController();
-        clientes.cadastrar(c1);
-        clientes.cadastrar(c2);
-        clientes.cadastrar(c3);
+        clientes.cadastrar(cliente1);
+        clientes.cadastrar(cliente2);
+        clientes.cadastrar(cliente3);
 
 
 //        System.out.println("=====Início da lista Clientes=====");
@@ -31,17 +31,37 @@ public class Main {
 //        System.out.println("=====Fim da lista de Clientes=====");
 
         ProdutoController produtos = new ProdutoController();
-        produtos.cadastrar(p1);
-        produtos.cadastrar(p2);
-        produtos.cadastrar(p3);
+        produtos.cadastrar(produto1);
+        produtos.cadastrar(produto2);
+        produtos.cadastrar(produto3);
 
-        System.out.println("=====Início da lista Produtos=====");
-        produtos.listar();
+//        System.out.println("=====Início da lista Produtos=====");
+//        produtos.listar();
+//
+//
+//        produtos.atualizar("Produto 2", 200.00);
+//        System.out.println("=====Início da lista Produtos=====");
+//        produtos.listar();
 
+        //Cliente incia pedido
+        Pedido pedido1 = new Pedido(cliente1);
+        pedido1.adicionarItem(produto3, 3);
+        pedido1.adicionarItem(produto1,5);
 
-        produtos.atualizar("Produto 2", 200.00);
-        System.out.println("=====Início da lista Produtos=====");
-        produtos.listar();
+        System.out.println("=====Lista de Itens=====");
+        pedido1.listaItens();
+
+        //atualizar quantidade de itens
+        pedido1.atualizarQuantidadeItem(produto1.getNome(), 2);
+
+        System.out.println("=====Lista de Itens atualizada=====");
+        pedido1.listaItens();
+
+        //remover item
+        pedido1.removerItem(produto3.getNome());
+        System.out.println("=====Lista de Itens depois de remover 1 item=====");
+        pedido1.listaItens();
+
 
 
     }
