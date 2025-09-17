@@ -1,3 +1,7 @@
+package Controller;
+
+import Model.Produto;
+
 public class ItemPedido {
 
     private Produto produto;
@@ -38,7 +42,7 @@ public class ItemPedido {
 
     @Override
     public String toString() {
-        return "ItemPedido{" +
+        return "Controller.ItemPedido{" +
                 "produto=" + produto +
                 ", valorProduto=" + valorProduto +
                 ", quantidade=" + quantidade +

@@ -1,3 +1,7 @@
+package Controller;
+
+import Model.Cliente;
+
 import java.util.ArrayList;
 import java.util.List;
 

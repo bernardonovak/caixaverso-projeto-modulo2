@@ -1,3 +1,5 @@
+package Model;
+
 public class Produto {
 
     private String nome;
@@ -22,7 +24,7 @@ public class Produto {
 
     @Override
     public String toString() {
-        return "Produto{" +
+        return "Model.Produto{" +
                 "nome='" + nome + '\'' +
                 ", valor=" + valor +
                 '}';

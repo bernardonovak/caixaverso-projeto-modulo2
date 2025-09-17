@@ -1,3 +1,5 @@
+package Model;
+
 public class Cliente {
 
     private String nome;
@@ -22,7 +24,7 @@ public class Cliente {
 
     @Override
     public String toString() {
-        return "Cliente{" +
+        return "Model.Cliente{" +
                 "nome='" + nome + '\'' +
                 ", cpf='" + cpf + '\'' +
                 '}';

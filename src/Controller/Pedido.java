@@ -1,3 +1,11 @@
+package Controller;
+
+import Exceptions.PedidoException;
+import Exceptions.StatusPedidoException;
+import Model.Cliente;
+import Model.Enum.StatusPedido;
+import Model.Produto;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -81,7 +89,7 @@ public class Pedido {
         throw new StatusPedidoException("Permitida entrega somente para pedido com status " + StatusPedido.PAGO);
     }
 
-    public boolean validarFinalizacao() throws PedidoException{
+    public boolean validarFinalizacao() throws PedidoException {
         if(listaItem.size() > 0 && getTotal() > 0){
             return true;
         }else{
@@ -117,7 +125,7 @@ public class Pedido {
     public void entregar(){
         try {
             if(validarEntrega()){
-                System.out.println("Pedido entregue.");
+                System.out.println("Controller.Pedido entregue.");
                 status = StatusPedido.CONCLUIDO;
                 imprimirPedido();
             }
@@ -127,8 +135,8 @@ public class Pedido {
     }
 
     public void imprimirPedido(){
-        System.out.println("Pedido criado em " + data);
-        System.out.println("Cliente: " + cliente.getNome() + " - CPF: " + cliente.getCpf());
+        System.out.println("Controller.Pedido criado em " + data);
+        System.out.println("Model.Cliente: " + cliente.getNome() + " - CPF: " + cliente.getCpf());
         System.out.println("Status: "+ status);
         System.out.println("=========Lista de Itens=========");
         listarItens();
@@ -138,7 +146,7 @@ public class Pedido {
 
     @Override
     public String toString() {
-        return "Pedido{" +
+        return "Controller.Pedido{" +
                 "cliente=" + cliente +
                 ", status=" + status +
                 ", data=" + data +

@@ -1,3 +1,7 @@
+package Controller;
+
+import Model.Produto;
+
 import java.util.ArrayList;
 import java.util.List;
 

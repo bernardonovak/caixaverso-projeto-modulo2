@@ -1,3 +1,5 @@
+package Model.Enum;
+
 public enum StatusPedido {
 
     ABERTO,
